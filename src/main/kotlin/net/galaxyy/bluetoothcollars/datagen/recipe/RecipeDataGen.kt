@@ -65,13 +65,11 @@ class RecipeDataGen(output: FabricPackOutput, registriesFuture: CompletableFutur
                 makeCollarRecipes(ModItems.FROZEN_COLLAR, Items.WOOL.white, output, enchantmentLookup)
 
                 shaped(RecipeCategory.TOOLS, ModBlocks.COLLAR_CRAFTER)
-                    .pattern("srs")
-                    .pattern("ici")
-                    .pattern("sis")
-                    .define('s', Items.SMOOTH_STONE)
-                    .define('r', Items.REDSTONE)
-                    .define('i', Items.IRON_INGOT)
-                    .define('c', Blocks.CRAFTING_TABLE)
+                    .pattern("ww")
+                    .pattern("ss")
+                    .pattern("ss")
+                    .define('s', Items.STONE)
+                    .define('w', Items.WOOL.white)
                     .unlockedBy(getHasName(Blocks.CRAFTING_TABLE), has(Blocks.CRAFTING_TABLE))
                     .save(output)
 

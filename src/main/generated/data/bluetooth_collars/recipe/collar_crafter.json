@@ -2,15 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "c": "minecraft:crafting_table",
-    "i": "minecraft:iron_ingot",
-    "r": "minecraft:redstone",
-    "s": "minecraft:smooth_stone"
+    "s": "minecraft:stone",
+    "w": "minecraft:white_wool"
   },
   "pattern": [
-    "srs",
-    "ici",
-    "sis"
+    "ww",
+    "ss",
+    "ss"
   ],
   "result": {
     "id": "bluetooth_collars:collar_crafter"
