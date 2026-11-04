@@ -40,5 +40,6 @@ class VillagerTradeTagsDataGen(output: FabricPackOutput, registryLookupFuture: C
 
         builder(ModVillagerTradeTags.PET_HANDLER_5)
             .add(ModVillagerTrades.PET_HANDLER_5_EMERALD_EXTRA_COLLAR_UP)
+            .add(ModVillagerTrades.PET_HANDLER_5_EMERALD_OMNI_REMOTE)
     }
 }

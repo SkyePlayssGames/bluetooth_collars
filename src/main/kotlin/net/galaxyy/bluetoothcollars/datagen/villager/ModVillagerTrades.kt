@@ -41,6 +41,7 @@ object ModVillagerTrades {
     val PET_HANDLER_4_TINY_REMOTE_EMERALD = createKey("pet_handler/4/tiny_remote_emerald")
 
     val PET_HANDLER_5_EMERALD_EXTRA_COLLAR_UP = createKey("pet_handler/5/emerald_extra_collar_up")
+    val PET_HANDLER_5_EMERALD_OMNI_REMOTE = createKey("pet_handler/5/emerald_omni_remote")
 
     fun bootstrap(context: BootstrapContext<VillagerTrade>) {
         context.register(PET_HANDLER_1_WHITE_WOOL_EMERALD, VillagerTrade.builder(
@@ -150,6 +151,12 @@ object ModVillagerTrades {
         context.register(PET_HANDLER_5_EMERALD_EXTRA_COLLAR_UP, VillagerTrade.builder(
             TradeCost(Items.EMERALD, 9),
             ItemStackTemplate(ModItems.EXTRA_COLLAR_UP),
+            4, 40, 0.05f
+        ).build())
+
+        context.register(PET_HANDLER_5_EMERALD_OMNI_REMOTE, VillagerTrade.builder(
+            TradeCost(Items.EMERALD, 25),
+            ItemStackTemplate(ModItems.OMNI_REMOTE),
             4, 40, 0.05f
         ).build())
     }

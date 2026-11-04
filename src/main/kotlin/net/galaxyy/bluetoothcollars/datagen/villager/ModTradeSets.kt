@@ -26,9 +26,9 @@ object ModTradeSets {
     fun bootstrap(context: BootstrapContext<TradeSet>) {
         register(context, PET_HANDLER_1, ModVillagerTradeTags.PET_HANDLER_1)
         register(context, PET_HANDLER_2, ModVillagerTradeTags.PET_HANDLER_2)
-        register(context, PET_HANDLER_3, ModVillagerTradeTags.PET_HANDLER_3, 4)
+        register(context, PET_HANDLER_3, ModVillagerTradeTags.PET_HANDLER_3)
         register(context, PET_HANDLER_4, ModVillagerTradeTags.PET_HANDLER_4)
-        register(context, PET_HANDLER_5, ModVillagerTradeTags.PET_HANDLER_5, 1)
+        register(context, PET_HANDLER_5, ModVillagerTradeTags.PET_HANDLER_5)
     }
 
     private fun create(id: String): ResourceKey<TradeSet> {
