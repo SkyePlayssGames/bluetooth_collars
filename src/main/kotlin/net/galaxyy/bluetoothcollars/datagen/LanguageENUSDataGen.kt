@@ -68,6 +68,8 @@ class LanguageENUSDataGen(output: FabricPackOutput, lookup: CompletableFuture<Ho
         translationBuilder.add("advancement.$MOD_ID.universal_toy.description", "Wear a cursed universal collar!")
         translationBuilder.add("advancement.$MOD_ID.upgrading.name", "Upgrading")
         translationBuilder.add("advancement.$MOD_ID.upgrading.description", "Upgrade an item on the Collar Enhancer!")
+        translationBuilder.add("advancement.$MOD_ID.snap.name", "Snap!")
+        translationBuilder.add("advancement.$MOD_ID.snap.description", "Trigger all collar types in a single click!")
 
         translationBuilder.add("sound.$MOD_ID.click", "Collar clicks")
         translationBuilder.add("sound.$MOD_ID.bell", "Collar rings")

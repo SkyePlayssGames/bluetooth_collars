@@ -19,5 +19,10 @@ object ModTriggers {
         "collar_crafter_craft", CollarCrafterCraftTrigger()
     )
 
+    val SNAP_TRIGGER: SnapTrigger = Registry.register(
+        BuiltInRegistries.TRIGGER_TYPES,
+        "snap", SnapTrigger()
+    )
+
     fun registerTriggers() = LOGGER.info("Registering Advancement Triggers for Bluetooth Collars")
 }

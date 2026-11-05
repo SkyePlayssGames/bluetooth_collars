@@ -5,6 +5,8 @@
   "advancement.bluetooth_collars.experimental.name": "Experimental",
   "advancement.bluetooth_collars.get_collared.description": "Time to be a little pet!",
   "advancement.bluetooth_collars.get_collared.name": "Get Collared!",
+  "advancement.bluetooth_collars.snap.description": "Trigger all collar types in a single click!",
+  "advancement.bluetooth_collars.snap.name": "Snap!",
   "advancement.bluetooth_collars.universal_toy.description": "Wear a cursed universal collar!",
   "advancement.bluetooth_collars.universal_toy.name": "Universal Toy",
   "advancement.bluetooth_collars.upgrading.description": "Upgrade an item on the Collar Enhancer!",

@@ -1,0 +1,29 @@
+{
+  "parent": "bluetooth_collars:collar_someone",
+  "criteria": {
+    "snap": {
+      "trigger": "minecraft:snap"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.bluetooth_collars.snap.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "bluetooth_collars:omni_remote"
+    },
+    "title": {
+      "translate": "advancement.bluetooth_collars.snap.name"
+    }
+  },
+  "requirements": [
+    [
+      "snap"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  },
+  "sends_telemetry_event": true
+}

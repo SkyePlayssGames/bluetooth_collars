@@ -10,8 +10,10 @@ import net.galaxyy.bluetoothcollars.events.TrinketEquipTrigger
 import net.galaxyy.bluetoothcollars.items.ModBlocks
 import net.galaxyy.bluetoothcollars.items.ModItems
 import net.galaxyy.bluetoothcollars.datagen.tag.ModItemTags
+import net.galaxyy.bluetoothcollars.events.SnapTrigger
 import net.minecraft.advancements.Advancement
 import net.minecraft.advancements.AdvancementHolder
+import net.minecraft.advancements.AdvancementRewards
 import net.minecraft.advancements.AdvancementType
 import net.minecraft.advancements.predicates.ItemPredicate
 import net.minecraft.advancements.triggers.InventoryChangeTrigger
@@ -67,7 +69,7 @@ class AdvancementDataGen(output: FabricPackOutput, registryLookup: CompletableFu
                 ModItems.TINY_COLLAR,
                 Component.translatable("advancement.$MOD_ID.experimental.name"),
                 Component.translatable("advancement.$MOD_ID.experimental.description"),
-                AdvancementType.TASK,
+                AdvancementType.GOAL,
                 true, true, false
             )
             .addCriterion("tied_down_collar", CollarActivateTrigger.TriggerInstance.ofItem(
@@ -92,6 +94,7 @@ class AdvancementDataGen(output: FabricPackOutput, registryLookup: CompletableFu
                 ModItems.FROZEN_COLLAR
             ))
             .parent(getCollared)
+            .rewards(AdvancementRewards.Builder.experience(50))
             .save(consumer, id("experimental"))
 
         val upgrading: AdvancementHolder = Advancement.Builder.advancement()
@@ -105,5 +108,18 @@ class AdvancementDataGen(output: FabricPackOutput, registryLookup: CompletableFu
             .addCriterion("collar_crafter", CollarCrafterCraftTrigger.TriggerInstance.create())
             .parent(getCollared)
             .save(consumer, id("upgrading"))
+
+        val snap: AdvancementHolder = Advancement.Builder.advancement()
+            .display(
+                ModItems.OMNI_REMOTE,
+                Component.translatable("advancement.$MOD_ID.snap.name"),
+                Component.translatable("advancement.$MOD_ID.snap.description"),
+                AdvancementType.GOAL,
+                true, true, false
+            )
+            .addCriterion("snap", SnapTrigger.TriggerInstance.create())
+            .parent(collarSomeone)
+            .rewards(AdvancementRewards.Builder.experience(50))
+            .save(consumer, id("snap"))
     }
 }

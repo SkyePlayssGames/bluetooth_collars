@@ -76,6 +76,7 @@
     "description": {
       "translate": "advancement.bluetooth_collars.experimental.description"
     },
+    "frame": "goal",
     "icon": {
       "id": "bluetooth_collars:tiny_collar"
     },
@@ -106,5 +107,8 @@
       "frozen_collar"
     ]
   ],
+  "rewards": {
+    "experience": 50
+  },
   "sends_telemetry_event": true
 }

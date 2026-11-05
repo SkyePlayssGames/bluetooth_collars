@@ -5,6 +5,7 @@ import eu.pb4.trinkets.api.TrinketSlotAccess
 import eu.pb4.trinkets.api.TrinketsApi
 import eu.pb4.trinkets.api.callback.TrinketCallback
 import net.galaxyy.bluetoothcollars.BluetoothCollars.MOD_ID
+import net.galaxyy.bluetoothcollars.datagen.tag.ModItemTags
 import net.galaxyy.bluetoothcollars.events.ModTriggers
 import net.galaxyy.bluetoothcollars.gamerules.ModGameRules
 import net.galaxyy.bluetoothcollars.items.ModItems
@@ -14,6 +15,7 @@ import net.galaxyy.bluetoothcollars.sounds.ModSounds
 import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
@@ -132,12 +134,15 @@ abstract class AbstractCollar(properties: Properties, val key: ResourceKey<Item>
             if (blockPos == null || player == null) return result
 
             val playersTriggered: ArrayList<Player> = arrayListOf()
+            var itemsTriggered: Set<Item> = setOf()
 
             level.getEntitiesOfClass(Player::class.java, AABB(blockPos).inflate(clickerRange)).forEach { pet ->
                 TrinketsApi.getAttachment(pet).forEach { _, item ->
                     if (collar.isInstance(item.item) && (item.get(ModDataComponents.OWNER)?.list?.contains(player.uuid) == true || item.get(ModDataComponents.OWNER_ALL)?.bool == true)) {
                         result[item] = pet as ServerPlayer
                         ModTriggers.COLLAR_ACTIVATE_TRIGGER.trigger(pet, item)
+                        itemsTriggered = itemsTriggered.plus(item.item)
+
                         if (pet !in playersTriggered) {
                             pet.sendOverlayMessage(Component.translatable("$MOD_ID.overlay.click"))
                             level.playSound(null, pet.blockPosition(), ModSounds.CLICK, SoundSource.PLAYERS, 1f, 1f)
@@ -146,6 +151,13 @@ abstract class AbstractCollar(properties: Properties, val key: ResourceKey<Item>
                     }
                 }
             }
+
+            if (BuiltInRegistries.ITEM.get(ModItemTags.COLLARS).get().all { item ->
+                item.value() in itemsTriggered
+            }) {
+                ModTriggers.SNAP_TRIGGER.trigger(player as ServerPlayer)
+            }
+
             return result
         }
     }
