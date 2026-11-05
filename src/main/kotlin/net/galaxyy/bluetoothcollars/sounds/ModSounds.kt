@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundEvent
 object ModSounds {
     val CLICK: SoundEvent = register("click")
     val BELL: SoundEvent = register("bell")
+    val COLLAR_CRAFTER_CRAFT: SoundEvent = register("collar_crafter_craft")
     val VILLAGER_WORK_PET_HANDLER: SoundEvent = register("villager.work_pet_handler")
 
     private fun register(name: String): SoundEvent {

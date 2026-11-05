@@ -11,6 +11,12 @@
       "bluetooth_collars:bell_ring"
     ]
   },
+  "collar_crafter_craft": {
+    "subtitle": "sound.bluetooth_collars.collar_crafter_craft",
+    "sounds": [
+      "bluetooth_collars:collar_crafter_craft"
+    ]
+  },
   "villager.work_pet_handler": {
     "subtitle": "sound.entity.villager.work_pet_handler",
     "sounds": [

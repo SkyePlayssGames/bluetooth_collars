@@ -71,6 +71,7 @@ class LanguageENUSDataGen(output: FabricPackOutput, lookup: CompletableFuture<Ho
 
         translationBuilder.add("sound.$MOD_ID.click", "Collar clicks")
         translationBuilder.add("sound.$MOD_ID.bell", "Collar rings")
+        translationBuilder.add("sound.$MOD_ID.collar_crafter_craft", "Collar Enhancer Enhances")
         translationBuilder.add("sound.entity.villager.work_pet_handler", "Pet Handler works")
 
         translationBuilder.add("stat.$MOD_ID.collar_crafter_crafts", "Crafts with Collar Enhancer")

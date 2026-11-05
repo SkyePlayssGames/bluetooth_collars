@@ -4,6 +4,7 @@ import net.galaxyy.bluetoothcollars.datagen.recipe.collarcrafter.CollarCrafterRe
 import net.galaxyy.bluetoothcollars.datagen.recipe.ModRecipeTypes
 import net.galaxyy.bluetoothcollars.events.CollarCrafterCraftTrigger
 import net.galaxyy.bluetoothcollars.events.ModTriggers
+import net.galaxyy.bluetoothcollars.sounds.ModSounds
 import net.galaxyy.bluetoothcollars.stats.ModStats
 import net.minecraft.core.BlockPos
 import net.minecraft.core.HolderLookup
@@ -14,6 +15,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.sounds.SoundSource
 import net.minecraft.util.Prediction
 import net.minecraft.world.ContainerHelper
 import net.minecraft.world.InteractionHand
@@ -70,6 +72,7 @@ class CollarCrafterBE(worldPosition: BlockPos, blockState: BlockState) : BlockEn
         )
         if (recipe.isEmpty) return false
         theItem = recipe.get().value.assemble(input)
+        level!!.playSound(null, blockPos, ModSounds.COLLAR_CRAFTER_CRAFT, SoundSource.BLOCKS)
         return true
     }
 
