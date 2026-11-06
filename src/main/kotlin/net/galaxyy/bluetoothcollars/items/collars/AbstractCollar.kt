@@ -42,6 +42,7 @@ import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.HitResult
 import java.util.UUID
 import java.util.function.BiConsumer
+import kotlin.collections.set
 
 abstract class AbstractCollar(properties: Properties, val key: ResourceKey<Item>) : Item(
     properties
@@ -127,38 +128,58 @@ abstract class AbstractCollar(properties: Properties, val key: ResourceKey<Item>
         }
 
         fun findCollars(level: ServerLevel, blockPos: BlockPos?, player: Player?, remote: ItemStack?): HashMap<ItemStack, ServerPlayer> {
-            val clickerRange: Double = level.gameRules.get(ModGameRules.CLICKER_RANGE).toDouble() *
-                    (if (remote?.get(ModDataComponents.DOUBLE_RANGE)?.bool == true) 2 else 1)
             val result: HashMap<ItemStack, ServerPlayer> = HashMap()
-
             if (blockPos == null || player == null) return result
 
+            val clickerRange: Double = getRemoteRange(level, remote)
             val playersTriggered: ArrayList<Player> = arrayListOf()
             var itemsTriggered: Set<Item> = setOf()
 
             level.getEntitiesOfClass(Player::class.java, AABB(blockPos).inflate(clickerRange)).forEach { pet ->
                 TrinketsApi.getAttachment(pet).forEach { _, item ->
-                    if (collar.isInstance(item.item) && (item.get(ModDataComponents.OWNER)?.list?.contains(player.uuid) == true || item.get(ModDataComponents.OWNER_ALL)?.bool == true)) {
-                        result[item] = pet as ServerPlayer
-                        ModTriggers.COLLAR_ACTIVATE_TRIGGER.trigger(pet, item)
-                        itemsTriggered = itemsTriggered.plus(item.item)
-
-                        if (pet !in playersTriggered) {
-                            pet.sendOverlayMessage(Component.translatable("$MOD_ID.overlay.click"))
-                            level.playSound(null, pet.blockPosition(), ModSounds.CLICK, SoundSource.PLAYERS, 1f, 1f)
-                            playersTriggered.add(pet)
-                        }
+                    if (shouldTrigger(item, player)) {
+                        itemsTriggered = doMultipleTimesPerPlayerEvents(result, item, pet, itemsTriggered)
+                        if (pet !in playersTriggered) doOncePerPlayerEvents(pet, level, playersTriggered)
                     }
                 }
             }
 
-            if (BuiltInRegistries.ITEM.get(ModItemTags.COLLARS).get().all { item ->
-                item.value() in itemsTriggered
-            }) {
-                ModTriggers.SNAP_TRIGGER.trigger(player as ServerPlayer)
-            }
+            triggerSnapAdvancement(player, itemsTriggered)
 
             return result
+        }
+
+        fun getRemoteRange(level: ServerLevel, remote: ItemStack?): Double {
+            return level.gameRules.get(ModGameRules.CLICKER_RANGE).toDouble() *
+                    (if (remote?.get(ModDataComponents.DOUBLE_RANGE)?.bool == true) 2 else 1)
+        }
+
+        fun triggerSnapAdvancement(player: Player, itemsTriggered: Set<Item>) {
+            if (BuiltInRegistries.ITEM.get(ModItemTags.COLLARS).get().all { item ->
+                    item.value() in itemsTriggered
+                }) {
+                ModTriggers.SNAP_TRIGGER.trigger(player as ServerPlayer)
+            }
+        }
+
+        fun triggerExperimentalAdvancement(pet: Player, item: ItemStack) {
+            ModTriggers.COLLAR_ACTIVATE_TRIGGER.trigger(pet as ServerPlayer, item)
+        }
+
+        fun doOncePerPlayerEvents(pet: Player, level: ServerLevel, playersTriggered: ArrayList<Player>) {
+            pet.sendOverlayMessage(Component.translatable("$MOD_ID.overlay.click"))
+            level.playSound(null, pet.blockPosition(), ModSounds.CLICK, SoundSource.PLAYERS, 1f, 1f)
+            playersTriggered.add(pet)
+        }
+
+        fun doMultipleTimesPerPlayerEvents(result: HashMap<ItemStack, ServerPlayer>, item: ItemStack, pet: Player, itemsTriggered: Set<Item>): Set<Item> {
+            result[item] = pet as ServerPlayer
+            triggerExperimentalAdvancement(pet, item)
+            return itemsTriggered + item.item
+        }
+
+        fun shouldTrigger(item: ItemStack, player: Player): Boolean {
+            return collar.isInstance(item.item) && (item.get(ModDataComponents.OWNER)?.list?.contains(player.uuid) == true || item.get(ModDataComponents.OWNER_ALL)?.bool == true)
         }
     }
 
