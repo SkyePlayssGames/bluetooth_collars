@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
-import net.minecraft.world.level.block.SoundType
+import net.minecraft.world.level.block.sounds.BlockSoundSets
 import net.minecraft.world.level.block.state.BlockBehaviour
 import net.minecraft.world.level.material.MapColor
 
@@ -22,7 +22,7 @@ object ModBlocks {
         BlockBehaviour.Properties.of()
             .noOcclusion()
             .strength(2.5f)
-            .sound(SoundType.STONE)
+            .sound(BlockSoundSets.STONE)
             .mapColor(MapColor.COLOR_LIGHT_GRAY)
             .requiresCorrectToolForDrops()
     )

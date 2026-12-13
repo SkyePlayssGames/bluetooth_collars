@@ -7,6 +7,7 @@ import net.galaxyy.bluetoothcollars.events.ModTriggers
 import net.galaxyy.bluetoothcollars.sounds.ModSounds
 import net.galaxyy.bluetoothcollars.stats.ModStats
 import net.minecraft.core.BlockPos
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.HolderLookup
 import net.minecraft.core.NonNullList
 import net.minecraft.nbt.CompoundTag
@@ -108,7 +109,7 @@ class CollarCrafterBE(worldPosition: BlockPos, blockState: BlockState) : BlockEn
         return ClientboundBlockEntityDataPacket.create(this)
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag {
+    override fun getUpdateTag(registries: HolderGetter.Provider): CompoundTag {
         return saveWithoutMetadata(registries)
     }
 
